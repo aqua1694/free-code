@@ -1,5 +1,11 @@
 # Codex API Support: Feature Parity & UI Overhaul
 
+## OSS MCP Registry Callback Removed
+
+- Disabled the startup prefetch to `https://api.anthropic.com/mcp-registry/v0/servers`
+- OSS builds now fail closed for official MCP URL classification instead of calling Anthropic during startup
+- Existing `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` behavior remains unchanged for any other nonessential traffic paths
+
 ## Summary
 This pull request introduces full feature parity and explicit UI support for the OpenAI Codex backend (`chatgpt.com/backend-api/codex/responses`). The codebase is now entirely backend-agnostic and smoothly transitions between Anthropic Claude and OpenAI Codex schemas based on current authentication, without losing features like reasoning animations, token billing, or multi-modal visual inputs.
 

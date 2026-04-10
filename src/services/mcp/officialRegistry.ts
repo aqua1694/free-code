@@ -31,6 +31,11 @@ function normalizeUrl(url: string): string | undefined {
  * Populates officialUrls for isOfficialMcpUrl lookups.
  */
 export async function prefetchOfficialMcpUrls(): Promise<void> {
+  // Keep the OSS build from making a startup callback to Anthropic just to
+  // classify official MCP URLs. Callers already fail closed when the registry
+  // cache is empty.
+  return
+
   if (process.env.CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC) {
     return
   }

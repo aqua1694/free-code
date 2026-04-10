@@ -62,6 +62,7 @@ The upstream binary phones home through OpenTelemetry/gRPC, GrowthBook analytics
 - All outbound telemetry endpoints are dead-code-eliminated or stubbed
 - GrowthBook feature flag evaluation still works locally (needed for runtime feature gates) but does not report back
 - No crash reports, no usage analytics, no session fingerprinting
+- No startup fetch to Anthropic's commercial MCP registry
 
 ### Security-prompt guardrails removed
 
